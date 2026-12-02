@@ -152,16 +152,19 @@ jobs:
             SELECTED_ACK_RELEASE_MONTH=""
           fi
           if [ -n "$SELECTED_ACK_RELEASE_MONTH" ]; then
-            FULL_FINAL="$FINAL"
-            FINAL=$(jq -c --arg release_month "$SELECTED_ACK_RELEASE_MONTH" '
-              {include: [.include[] | select(.ack_release_month == $release_month)]}
+            FINAL=$(jq -c --arg filters "$SELECTED_ACK_RELEASE_MONTH" '
+              ($filters | gsub("\\s+"; "") | split(",")
+                | map(select(length > 0))) as $selected
+              | {
+                  include: [
+                    .include[]
+                    | (.ack_release_month | tostring) as $date
+                    | (.sublevel | tostring) as $sublevel
+                    | select(any($selected[];
+                        . == $date or . == $sublevel))
+                  ]
+                }
             ' <<< "$FINAL")
-            # No date matched -- try interpreting the value as a kernel sublevel
-            if [ "$(jq '.include | length' <<< "$FINAL")" -eq 0 ]; then
-              FINAL=$(jq -c --arg sublevel "$SELECTED_ACK_RELEASE_MONTH" '
-                {include: [.include[] | select(.sublevel == $sublevel)]}
-              ' <<< "$FULL_FINAL")
-            fi
           fi
           if [ "$(jq '.include | length' <<< "$FINAL")" -eq 0 ]; then
             echo "Error: no build targets match ACK release month '${SELECTED_ACK_RELEASE_MONTH}'." >&2
