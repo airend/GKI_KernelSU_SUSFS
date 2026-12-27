@@ -57,13 +57,6 @@ on:
         description: "Apply the BORE scheduler (false = stock CFS/EEVDF, for A/B boot tests)"
         type: boolean
         default: true
-      bore_variant:
-        description: "BORE patch generation for 6.6: 5.9.6 (default) or 5.1.0 (kABI-slot relocatable, boot-test A/B)"
-        type: choice
-        options:
-          - 5.9.6
-          - 5.1.0
-        default: 5.9.6
       commit_mode:
         description: "latest = branch tips, verified = audited pins"
         required: false
@@ -664,7 +657,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -696,7 +688,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -728,7 +719,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -760,7 +750,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -792,7 +781,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -824,7 +812,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -856,7 +843,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
@@ -892,7 +878,6 @@ jobs:
       brand_name: ${{ inputs.brand_name }}
       keep_kmi: ${{ inputs.keep_kmi || false }}
       use_bore: ${{ inputs.use_bore }}
-      bore_variant: ${{ inputs.bore_variant || '5.9.6' }}
       ack_release_month: ${{ inputs.ack_release_month || 'All' }}
       allow_version_mismatch: ${{ inputs.allow_version_mismatch || false }}
       page_size: ${{ inputs.page_size || '4k' }}
